@@ -5,6 +5,10 @@ dist/
 VisionStream-AI.zip
 .work/
 .env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.ruff_cache/
 *.log
 __pycache__/
 .pytest_cache/

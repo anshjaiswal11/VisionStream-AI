@@ -10,3 +10,4 @@ python-multipart
 PyYAML
 scipy
 matplotlib
+pycocotools>=2.0.8

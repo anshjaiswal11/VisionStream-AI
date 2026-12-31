@@ -1,0 +1,11 @@
+name: traffic
+dataset: datasets/pilot26/data.yaml
+epochs: 30
+patience: 6
+size: 640
+batch: 4
+workers: 0
+freeze: 10
+seed: 42
+device: cpu
+out: runs/traffic
