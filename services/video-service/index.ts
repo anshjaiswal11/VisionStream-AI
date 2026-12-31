@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express'
 import multer from 'multer'
-import { mkdirSync, readFileSync } from 'node:fs'
-import { readFile, rename, unlink } from 'node:fs/promises'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { Frame, Source, dir, env, query } from '../store'
 import { publish } from '../kafka'
@@ -28,7 +28,15 @@ function schedule(source: Source) {
         if (source.kind === 'sample') {
           const frames: Frame[] = JSON.parse(readFileSync(join(assets, source.id + '.json'), 'utf8'))
           for (const f of frames) await commit(f)
-        } else await infer(await readFile(join(dir, source.id)), source.mime, commit)
+        } else {
+          const path = join(dir, source.id)
+          await infer(
+            await readFile(path),
+            source.mime,
+            commit,
+            existsSync(path + '.track') ? source.id : undefined,
+          )
+        }
         await query("UPDATE sources SET status='ready' WHERE id=?", [source.id])
         console.log('Processed', source.id)
       } catch (err) {
@@ -48,10 +56,11 @@ export async function drain() {
   stopping = true
   await Promise.allSettled(jobs)
 }
-async function infer(bytes: Buffer, mime: string, commit: (f: Frame) => Promise<void>) {
+async function infer(bytes: Buffer, mime: string, commit: (f: Frame) => Promise<void>, session?: string) {
   const data = new FormData()
   data.append('file', new Blob([new Uint8Array(bytes)], { type: mime }), 'media')
-  const result = await fetch(cv + '/detect', {
+  const params = session ? '?tracking=true&session=' + encodeURIComponent(session) : ''
+  const result = await fetch(cv + '/detect' + params, {
     body: data,
     method: 'POST',
     signal: AbortSignal.timeout(240000),
@@ -107,6 +116,9 @@ export async function videoService() {
     }
     const id = crypto.randomUUID()
     await rename(file.path, join(dir, id))
+    // Persist the opt-in beside this upload so a restarted worker repeats the same request.
+    if (req.query.tracking === 'true' && file.mimetype.startsWith('video/'))
+      await writeFile(join(dir, id + '.track'), '', { flag: 'wx' })
     const source = {
       id,
       name: file.originalname.slice(0, 100),
@@ -123,7 +135,9 @@ export async function videoService() {
     const [s] = await query('SELECT * FROM sources WHERE id=?', [req.params.id])
     if (!s || s.kind === 'camera') return res.sendStatus(404)
     res.type(s.mime)
-    res.sendFile(s.kind === 'sample' ? join(assets, s.id + '.mp4') : join(dir, s.id))
+    // Check only the relative filename for dotfiles, even in a hidden checkout.
+    const sample = s.kind === 'sample'
+    res.sendFile(sample ? s.id + '.mp4' : s.id, { root: sample ? assets : dir })
   })
   router.post('/camera', async (_, res) => {
     const s = {

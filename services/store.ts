@@ -9,8 +9,15 @@ export const env = process.env
 export const role = env.SERVICE || 'local'
 export const local = role === 'local'
 export const dir = resolve(env.DATA_DIR || 'data')
-export type Box = { label: string; score: number; box: number[] }
-export type Frame = { time: number; boxes: Box[]; latency: number }
+export type Box = { label: string; score: number; box: number[]; trackId?: number; path?: [number, number][] }
+export type Tracking = {
+  confirmed: number
+  entries: number
+  exits: number
+  line: number
+  crossings: { id: string; trackId: number; direction: 'entry' | 'exit' }[]
+}
+export type Frame = { time: number; boxes: Box[]; latency: number; cutoff?: number; tracking?: Tracking }
 export type Detection = Frame & { id: string; source: string; stamp: number }
 export type Source = {
   id: string

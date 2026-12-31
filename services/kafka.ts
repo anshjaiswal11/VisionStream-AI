@@ -15,11 +15,47 @@ let producer: Producer, consumer: Consumer
 let ready = local
 export const busReady = () => ready
 
+const unit = (x: number) => Number.isFinite(x) && x >= 0 && x <= 1
+const count = (x: number) => Number.isSafeInteger(x) && x >= 0
+export function validFrame(e: Detection) {
+  if (!e?.id || !e.source || !Array.isArray(e.boxes)) return false
+  if (e.cutoff !== undefined && !unit(e.cutoff)) return false
+  const t = e.tracking
+  if (
+    !e.boxes.every(
+      (b) =>
+        (b.trackId === undefined && b.path === undefined) ||
+        (t &&
+          b.trackId &&
+          count(b.trackId) &&
+          Array.isArray(b.path) &&
+          b.path.length <= 8 &&
+          b.path.every((p) => Array.isArray(p) && p.length === 2 && p.every(unit))),
+    )
+  )
+    return false
+  if (t === undefined) return true
+  if (!t || !unit(t.line) || ![t.confirmed, t.entries, t.exits].every(count) || !Array.isArray(t.crossings))
+    return false
+  const ids = new Set<string>()
+  for (const c of t.crossings) {
+    if (
+      !['entry', 'exit'].includes(c.direction) ||
+      !e.boxes.some((b) => b.trackId && b.trackId === c.trackId) ||
+      c.id !== [e.source, c.trackId, c.direction].join(':') ||
+      ids.has(c.id)
+    )
+      return false
+    ids.add(c.id)
+  }
+  return true
+}
+
 export async function deliver(service: string, raw: string) {
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const event = JSON.parse(raw)
-      if (!event.id || !event.source || !Array.isArray(event.boxes)) throw Error('Invalid frame')
+      if (!validFrame(event)) throw Error('Invalid frame')
       await handlers[service](event)
       return
     } catch (error) {

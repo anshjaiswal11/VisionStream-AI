@@ -118,4 +118,39 @@ test('MP4 processing produces ordered time-coded frames', async () => {
   assert.equal(status.status, 'ready', status.error)
   const frames = await (await call('frames/' + source.id)).json()
   assert.ok(frames.length > 5 && frames[0].time === 0 && frames[1].time > 0)
+  assert.ok(frames.every((f) => !f.tracking && f.boxes.every((b) => b.trackId === undefined)))
+  assert.ok(frames.every((f) => f.cutoff === 0.35))
+  const tracked = await (await call('upload?tracking=true', body)).json()
+  await until(async () =>
+    (await (await call('sources')).json()).some((s) => s.id === tracked.id && s.status === 'ready'),
+  )
+  const next = await (await call('frames/' + tracked.id)).json()
+  assert.deepEqual(
+    next.map((f) => f.boxes.map(({ trackId, path, ...b }) => b)),
+    frames.map((f) => f.boxes),
+  )
+  assert.ok(next.at(-1).tracking.confirmed > 0)
+  assert.ok(next.some((f) => f.boxes.some((b) => b.trackId && b.path.length >= 2)))
+  const ids = next.flatMap((f) => f.tracking.crossings.map((c) => c.id))
+  assert.equal(new Set(ids).size, next.at(-1).tracking.entries + next.at(-1).tracking.exits)
+})
+
+test('saved replay data, original IDs and legacy rules stay usable', async () => {
+  for (const id of ['central', 'highway']) {
+    const original = JSON.parse(await readFile('frontend/public/' + id + '.json', 'utf8'))
+    const frames = await (await call('frames/' + id)).json()
+    assert.deepEqual(
+      frames.map(({ time, boxes, latency }) => ({ time, boxes, latency })),
+      original,
+    )
+    assert.equal(frames[0].id, id + ':0')
+  }
+  for (const threshold of [0.1, 0.35, 0.4, 1]) {
+    assert.equal((await call('rules', { label: 'bus', threshold })).status, 201)
+    assert.equal(
+      (await (await call('alerts')).json()).rules.find((r) => r.label === 'bus').threshold,
+      threshold,
+    )
+  }
+  await call('rules/bus', undefined, admin, 'DELETE')
 })

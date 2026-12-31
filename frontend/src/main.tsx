@@ -97,6 +97,7 @@ function Login({ login, demo }: { login: (u: User) => void; demo: boolean }) {
 }
 function UploadModal({ add, close }: { add: (s: Source) => void; close: () => void }) {
   const [file, set] = useState<File>(),
+    [tracking, track] = useState(false),
     [busy, wait] = useState(false),
     [error, fail] = useState('')
   async function upload() {
@@ -104,7 +105,12 @@ function UploadModal({ add, close }: { add: (s: Source) => void; close: () => vo
     if (file.size > 100 * 1024 ** 2) return fail('The file exceeds 100 MB.')
     wait(true)
     try {
-      add(await api('upload', fileForm(file)))
+      add(
+        await api(
+          tracking && file.type.startsWith('video/') ? 'upload?tracking=true' : 'upload',
+          fileForm(file),
+        ),
+      )
     } catch (e) {
       fail((e as Error).message)
       wait(false)
@@ -146,6 +152,12 @@ function UploadModal({ add, close }: { add: (s: Source) => void; close: () => vo
             onChange={(e) => set(e.target.files?.[0])}
           />
         </label>
+        {file?.type.startsWith('video/') && (
+          <label className="track-option">
+            <input type="checkbox" checked={tracking} onChange={(e) => track(e.target.checked)} />
+            Track vehicles and count crossings
+          </label>
+        )}
         {error && <small>{error}</small>}
         <button className="primary" disabled={!file || busy} onClick={upload}>
           {busy ? 'Uploading…' : 'Run detection'}
@@ -256,6 +268,21 @@ function History({
   )
 }
 
+function RuleNote({ sys, value }: { sys: System; value: number }) {
+  if (sys.cutoff == null) return <small>Inference cutoff unknown.</small>
+  const floor = Math.max(sys.cutoff, value)
+  return (
+    <small className="cutoff" role="status">
+      {value < sys.cutoff && 'Below inference cutoff. '}
+      New detections need ≥ {pct(floor)}.
+      {sys.replayCutoff != null &&
+        value < sys.replayCutoff &&
+        ' Recorded samples retain ≥ ' + pct(sys.replayCutoff) + '.'}{' '}
+      Rules apply to new events only.
+    </small>
+  )
+}
+
 function Notifications({
   sources,
   sys,
@@ -301,7 +328,11 @@ function Notifications({
         </div>
         {alerts.rules.map((r) => (
           <div className="notice" key={r.label}>
-            {title(r.label)} ≥ {Math.round(r.threshold * 100)}%
+            <div>
+              {title(r.label)} ≥ {pct(r.threshold)}
+              <RuleNote sys={sys} value={r.threshold} />
+              {sys.ready && !sys.labels.includes(r.label) && <small>Current model lacks this class.</small>}
+            </div>
             {admin && (
               <button onClick={() => send('rules/' + encodeURIComponent(r.label))} aria-label="Delete rule">
                 <Trash2 />
@@ -324,7 +355,8 @@ function Notifications({
             </label>
             <label>
               Minimum confidence · {min}%
-              <input type="range" min="35" max="100" value={min} onChange={(e) => change(+e.target.value)} />
+              <input type="range" min="10" max="100" value={min} onChange={(e) => change(+e.target.value)} />
+              <RuleNote sys={sys} value={min / 100} />
             </label>
             <button
               disabled={!label}
@@ -515,6 +547,7 @@ function Workspace({ user, logout }: { user: User; logout: () => void }) {
               <Monitor
                 key={id + '-' + seek}
                 {...{ source, sources, frames, select, seek, stream, fail }}
+                replayCutoff={sys.replayCutoff}
                 onFrame={(f) => setFrames((last) => [...last.slice(-999), f])}
                 stop={() => camera(null)}
                 history={() => go(1, id)}

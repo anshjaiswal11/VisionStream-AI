@@ -43,6 +43,7 @@ export function SelectSource({
 }
 
 type Props = {
+  replayCutoff?: number
   source: Source
   sources: Source[]
   frames: Frame[]
@@ -86,7 +87,7 @@ function Thumb({ item, node }: { item: Box; node: Media | null }) {
   return <canvas width="132" height="90" ref={ref} />
 }
 
-function overlays(boxes: Box[], sample: boolean) {
+function overlays(boxes: Box[], sample: boolean, tracks: boolean) {
   const used: number[][] = []
   return boxes.map((item, i) => {
     const [x, y, r, b] = item.box
@@ -119,7 +120,8 @@ function overlays(boxes: Box[], sample: boolean) {
             right: x > 0.78 ? -2 : undefined,
           }}
         >
-          {title(item.label)} {Math.round(item.score * 100)}%
+          {title(item.label)}
+          {tracks && item.trackId ? ' #' + item.trackId : ''} {Math.round(item.score * 100)}%
         </b>
       </div>
     )
@@ -127,6 +129,7 @@ function overlays(boxes: Box[], sample: boolean) {
 }
 
 export function Monitor({
+  replayCutoff,
   source,
   sources,
   select,
@@ -146,6 +149,7 @@ export function Monitor({
     [length, setLength] = useState(0),
     [playing, setPlaying] = useState(false)
   const [visible, show] = useState(true),
+    [tracks, showTracks] = useState(true),
     [settings, toggle] = useState(false),
     [min, setMin] = useState(0)
   const [ratio, setRatio] = useState(16 / 9),
@@ -167,6 +171,10 @@ export function Monitor({
     [frames],
   )
   const media = image ? photo.current : camera ? video.current : preview.current
+  const cutoff = sample ? replayCutoff : (frame?.cutoff ?? frames[0]?.cutoff)
+  const selected = active >= 0 && boxes[active] ? [boxes[active]] : boxes
+  const tracking = frame?.tracking
+  const drawTracks = !!tracking && tracks && visible
   // Draw once per decoded frame. Cropping each thumbnail from the video directly
   // can force a separate video texture read for every object in a crowded scene.
   function paint(el: HTMLVideoElement, time: number) {
@@ -245,17 +253,33 @@ export function Monitor({
     c.height = h
     const ctx = c.getContext('2d')!
     ctx.drawImage(media, 0, 0)
+    if (drawTracks) {
+      ctx.strokeStyle = '#52d9ee'
+      ctx.lineWidth = 3
+      ctx.beginPath()
+      ctx.moveTo(0, h * tracking.line)
+      ctx.lineTo(w, h * tracking.line)
+      for (const item of selected) {
+        item.path?.forEach(([x, y], i) => (i ? ctx.lineTo(x * w, y * h) : ctx.moveTo(x * w, y * h)))
+      }
+      ctx.stroke()
+    }
     if (visible)
       for (const {
         label,
         score,
+        trackId,
         box: [x, y, r, b],
-      } of boxes) {
+      } of selected) {
         ctx.strokeStyle = ctx.fillStyle = '#b5fa68'
         ctx.lineWidth = 3
         ctx.font = 'bold 17px sans-serif'
         ctx.strokeRect(x * w, y * h, (r - x) * w, (b - y) * h)
-        ctx.fillText(title(label) + ' ' + pct(score), x * w, Math.max(18, y * h - 5))
+        ctx.fillText(
+          title(label) + (drawTracks && trackId ? ' #' + trackId : '') + ' ' + pct(score),
+          x * w,
+          Math.max(18, y * h - 5),
+        )
       }
     const a = document.createElement('a')
     a.download = source.name + '-capture.png'
@@ -335,7 +359,13 @@ export function Monitor({
             ) : (
               <p className="blank">Camera stopped. Only detections were saved.</p>
             )}
-            {available && visible && overlays(active >= 0 && boxes[active] ? [boxes[active]] : boxes, sample)}
+            {available && drawTracks && (
+              <svg className="paths" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+                <line x1={0} x2={1} y1={tracking.line} y2={tracking.line} />
+                {selected.map((b) => b.path && <polyline key={b.trackId} points={b.path.join(' ')} />)}
+              </svg>
+            )}
+            {available && visible && overlays(selected, sample, drawTracks)}
           </div>
           <div className="badge">
             <i className={available ? 'dot' : 'dot off'} />
@@ -400,6 +430,33 @@ export function Monitor({
             </button>
           </div>
         </div>
+        {(sample || source.kind === 'video') && (
+          <div className="tracking">
+            {frames[0]?.tracking ? (
+              <>
+                <label className="track-option">
+                  <input type="checkbox" checked={tracks} onChange={(e) => showTracks(e.target.checked)} />
+                  Show tracks
+                </label>
+                {tracks &&
+                  (tracking ? (
+                    <span>
+                      All vehicles · ~{tracking.confirmed} tracks · {tracking.entries} in ↓ · {tracking.exits}{' '}
+                      out ↑
+                    </span>
+                  ) : (
+                    'No sample at this time'
+                  ))}
+              </>
+            ) : sample ? (
+              'Recorded replay · tracking unavailable'
+            ) : source.status === 'processing' ? (
+              'Analyzing upload…'
+            ) : (
+              'Tracking unavailable for this recording'
+            )}
+          </div>
+        )}
       </section>
       <section className="panel feed">
         <div className="panelhead">
@@ -439,7 +496,7 @@ export function Monitor({
                 </select>
               </label>
               <label>
-                Minimum confidence · {min}%
+                Display filter · {min}%
                 <input
                   value={min}
                   onChange={(e) => {
@@ -451,6 +508,10 @@ export function Monitor({
                   max="100"
                 />
               </label>
+              <small className="cutoff">
+                {cutoff == null ? 'Original cutoff unknown.' : 'Retained range ' + pct(cutoff) + ' – 100%.'}{' '}
+                Lowering this filter cannot recover discarded detections.
+              </small>
               <div className="between">
                 <button
                   onClick={() => {

@@ -8,15 +8,37 @@ export type Source = {
   created: number
   error?: string
 }
-export type Box = { label: string; score: number; box: number[] }
-export type Frame = { id: string; source: string; time: number; stamp: number; boxes: Box[]; latency: number }
+export type Box = { label: string; score: number; box: number[]; trackId?: number; path?: [number, number][] }
+export type Tracking = {
+  confirmed: number
+  entries: number
+  exits: number
+  line: number
+  crossings: { id: string; trackId: number; direction: 'entry' | 'exit' }[]
+}
+export type Frame = {
+  id: string
+  source: string
+  time: number
+  stamp: number
+  boxes: Box[]
+  latency: number
+  cutoff?: number
+  tracking?: Tracking
+}
 export type Row = Frame & Box
 export type Stats = { stamp: number; counts: Record<string, number>; confidence: number; latency: number }
 export type Alerts = {
   rules: { label: string; threshold: number }[]
   alerts: { id: string; source: string; stamp: number; label: string; score: number; seen: number }[]
 }
-export type System = { ready: boolean; local: boolean; labels: string[] }
+export type System = {
+  ready: boolean
+  local: boolean
+  labels: string[]
+  cutoff?: number
+  replayCutoff?: number
+}
 export async function api<T = any>(path: string, body?: any, method = body ? 'POST' : 'GET'): Promise<T> {
   const form = body instanceof FormData
   const r = await fetch('/api/' + path, {
