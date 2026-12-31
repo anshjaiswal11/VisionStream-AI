@@ -42,6 +42,7 @@ try {
     new Blob([await readFile('tests/traffic.jpg')], { type: 'image/jpeg' }),
     'Cluster check.jpg',
   )
+  const start = performance.now()
   const { id } = await send('upload', form)
   await eventually(async () => {
     const s = (await send('sources')).find((s) => s.id === id)
@@ -52,8 +53,31 @@ try {
       (await send('alerts')).alerts.some((a) => a.source === id)
     )
   })
+  console.log(
+    'Image upload through visible history, analytics and alert (ms)',
+    Math.round(performance.now() - start),
+  )
   const media = await fetch(base + 'media/' + id, { headers: { cookie, Range: 'bytes=0-99' } })
   assert.equal(media.status, 206)
+  if (process.argv.includes('--video')) {
+    form.set(
+      'file',
+      new Blob([await readFile('frontend/public/highway.mp4')], { type: 'video/mp4' }),
+      'highway.mp4',
+    )
+    const video = await send('upload?tracking=true', form)
+    await eventually(async () => {
+      const source = (await send('sources')).find((s) => s.id === video.id)
+      if (source.status === 'failed') throw Error(source.error)
+      const frames = await send('frames/' + video.id)
+      return (
+        source.status === 'ready' &&
+        frames.at(-1)?.tracking?.confirmed > 0 &&
+        frames.length === (await send('analytics/' + video.id)).length
+      )
+    })
+    console.log('Verified tracked MP4 through the broker')
+  }
   console.log(
     'Verified sign-in, viewer restrictions, inference, range playback and all three Kafka consumers',
   )
