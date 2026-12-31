@@ -1,0 +1,17 @@
+{
+  "extracted": {
+    "central": 95,
+    "highway": 72
+  },
+  "sampled": 150,
+  "review_status": {
+    "pending": 150
+  },
+  "human_reviewed": 0,
+  "flagged": 139,
+  "issues": [],
+  "sessions": {
+    "central": 86,
+    "highway": 64
+  }
+}

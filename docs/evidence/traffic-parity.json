@@ -1,0 +1,16 @@
+{
+  "size": 640,
+  "labels": [
+    "car",
+    "bus",
+    "truck",
+    "motorcycle"
+  ],
+  "images": [
+    "000000013348.jpg",
+    "000000119516.jpg",
+    "000000134886.jpg"
+  ],
+  "detections": 48,
+  "max_score_delta": 4.231929779052734e-06
+}

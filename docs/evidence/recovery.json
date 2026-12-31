@@ -1,0 +1,36 @@
+{
+  "run": "vscheck6c049a57110447b2",
+  "keys": 3,
+  "sent": 100,
+  "unique": 90,
+  "duplicates": 9,
+  "malformed": 1,
+  "consumed": {
+    "analytics": 100,
+    "detection": 100,
+    "notification": 100
+  },
+  "stats": 90,
+  "frames": 90,
+  "crossings": 3,
+  "alerts": 3,
+  "deadLetters": [
+    "notification",
+    "analytics",
+    "detection"
+  ],
+  "attempts": 2,
+  "orderedAnalytics": true,
+  "pausedLag": 67,
+  "finalLag": [
+    0,
+    0,
+    0
+  ],
+  "elapsedMs": 12759,
+  "batchSendToStatsInsertMs": {
+    "median": 77.969970703125,
+    "p95": 215.1640625
+  },
+  "imageToProjectionsMs": 3834
+}

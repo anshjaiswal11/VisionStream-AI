@@ -1,0 +1,565 @@
+{
+  "seed": 42,
+  "items": {
+    "train/000000338219": {
+      "session": "photo-000000338219",
+      "status": "dataset"
+    },
+    "train/000000293071": {
+      "session": "photo-000000293071",
+      "status": "dataset"
+    },
+    "val/000000513181": {
+      "session": "photo-000000513181",
+      "status": "dataset"
+    },
+    "train/000000053994": {
+      "session": "photo-000000053994",
+      "status": "dataset"
+    },
+    "val/000000013348": {
+      "session": "photo-000000013348",
+      "status": "dataset"
+    },
+    "train/000000008762": {
+      "session": "photo-000000008762",
+      "status": "dataset"
+    },
+    "val/000000521259": {
+      "session": "photo-000000521259",
+      "status": "dataset"
+    },
+    "test/000000528980": {
+      "session": "photo-000000528980",
+      "status": "dataset"
+    },
+    "test/000000078823": {
+      "session": "photo-000000078823",
+      "status": "dataset"
+    },
+    "train/000000281759": {
+      "session": "photo-000000281759",
+      "status": "dataset"
+    },
+    "train/000000301135": {
+      "session": "photo-000000301135",
+      "status": "dataset"
+    },
+    "train/000000326627": {
+      "session": "photo-000000326627",
+      "status": "dataset"
+    },
+    "train/000000377723": {
+      "session": "photo-000000377723",
+      "status": "dataset"
+    },
+    "train/000000043737": {
+      "session": "photo-000000043737",
+      "status": "dataset"
+    },
+    "train/000000084170": {
+      "session": "photo-000000084170",
+      "status": "dataset"
+    },
+    "train/000000176037": {
+      "session": "photo-000000176037",
+      "status": "dataset"
+    },
+    "train/000000147740": {
+      "session": "photo-000000147740",
+      "status": "dataset"
+    },
+    "train/000000212226": {
+      "session": "photo-000000212226",
+      "status": "dataset"
+    },
+    "train/000000196759": {
+      "session": "photo-000000196759",
+      "status": "dataset"
+    },
+    "val/000000531036": {
+      "session": "photo-000000531036",
+      "status": "dataset"
+    },
+    "val/000000134886": {
+      "session": "photo-000000134886",
+      "status": "dataset"
+    },
+    "val/000000566758": {
+      "session": "photo-000000566758",
+      "status": "dataset"
+    },
+    "val/000000280710": {
+      "session": "photo-000000280710",
+      "status": "dataset"
+    },
+    "train/000000140556": {
+      "session": "photo-000000140556",
+      "status": "dataset"
+    },
+    "train/000000416885": {
+      "session": "photo-000000416885",
+      "status": "dataset"
+    },
+    "train/000000534639": {
+      "session": "photo-000000534639",
+      "status": "dataset"
+    },
+    "val/000000498286": {
+      "session": "photo-000000498286",
+      "status": "dataset"
+    },
+    "train/000000274272": {
+      "session": "photo-000000274272",
+      "status": "dataset"
+    },
+    "train/000000202339": {
+      "session": "photo-000000202339",
+      "status": "dataset"
+    },
+    "train/000000442456": {
+      "session": "photo-000000442456",
+      "status": "dataset"
+    },
+    "train/000000097924": {
+      "session": "photo-000000097924",
+      "status": "dataset"
+    },
+    "val/000000160012": {
+      "session": "photo-000000160012",
+      "status": "dataset"
+    },
+    "test/000000011149": {
+      "session": "photo-000000011149",
+      "status": "dataset"
+    },
+    "train/000000284725": {
+      "session": "photo-000000284725",
+      "status": "dataset"
+    },
+    "train/000000356424": {
+      "session": "photo-000000356424",
+      "status": "dataset"
+    },
+    "train/000000423519": {
+      "session": "photo-000000423519",
+      "status": "dataset"
+    },
+    "train/000000314251": {
+      "session": "photo-000000314251",
+      "status": "dataset"
+    },
+    "test/000000301376": {
+      "session": "photo-000000301376",
+      "status": "dataset"
+    },
+    "train/000000356387": {
+      "session": "photo-000000356387",
+      "status": "dataset"
+    },
+    "train/000000037751": {
+      "session": "photo-000000037751",
+      "status": "dataset"
+    },
+    "train/000000415536": {
+      "session": "photo-000000415536",
+      "status": "dataset"
+    },
+    "train/000000098392": {
+      "session": "photo-000000098392",
+      "status": "dataset"
+    },
+    "train/000000511599": {
+      "session": "photo-000000511599",
+      "status": "dataset"
+    },
+    "train/000000124277": {
+      "session": "photo-000000124277",
+      "status": "dataset"
+    },
+    "train/000000479912": {
+      "session": "photo-000000479912",
+      "status": "dataset"
+    },
+    "train/000000469192": {
+      "session": "photo-000000469192",
+      "status": "dataset"
+    },
+    "train/000000495054": {
+      "session": "photo-000000495054",
+      "status": "dataset"
+    },
+    "train/000000463037": {
+      "session": "photo-000000463037",
+      "status": "dataset"
+    },
+    "train/000000181816": {
+      "session": "photo-000000181816",
+      "status": "dataset"
+    },
+    "train/000000485237": {
+      "session": "photo-000000485237",
+      "status": "dataset"
+    },
+    "train/000000542625": {
+      "session": "photo-000000542625",
+      "status": "dataset"
+    },
+    "train/000000142472": {
+      "session": "photo-000000142472",
+      "status": "dataset"
+    },
+    "train/000000309391": {
+      "session": "photo-000000309391",
+      "status": "dataset"
+    },
+    "train/000000213255": {
+      "session": "photo-000000213255",
+      "status": "dataset"
+    },
+    "train/000000153217": {
+      "session": "photo-000000153217",
+      "status": "dataset"
+    },
+    "train/000000461751": {
+      "session": "photo-000000461751",
+      "status": "dataset"
+    },
+    "train/000000288042": {
+      "session": "photo-000000288042",
+      "status": "dataset"
+    },
+    "train/000000206487": {
+      "session": "photo-000000206487",
+      "status": "dataset"
+    },
+    "test/000000484404": {
+      "session": "photo-000000484404",
+      "status": "dataset"
+    },
+    "train/000000410712": {
+      "session": "photo-000000410712",
+      "status": "dataset"
+    },
+    "train/000000203389": {
+      "session": "photo-000000203389",
+      "status": "dataset"
+    },
+    "train/000000148719": {
+      "session": "photo-000000148719",
+      "status": "dataset"
+    },
+    "test/000000455085": {
+      "session": "photo-000000455085",
+      "status": "dataset"
+    },
+    "train/000000414510": {
+      "session": "photo-000000414510",
+      "status": "dataset"
+    },
+    "train/000000114907": {
+      "session": "photo-000000114907",
+      "status": "dataset"
+    },
+    "train/000000278705": {
+      "session": "photo-000000278705",
+      "status": "dataset"
+    },
+    "train/000000184324": {
+      "session": "photo-000000184324",
+      "status": "dataset"
+    },
+    "val/000000119516": {
+      "session": "photo-000000119516",
+      "status": "dataset"
+    },
+    "train/000000276707": {
+      "session": "photo-000000276707",
+      "status": "dataset"
+    },
+    "train/000000479030": {
+      "session": "photo-000000479030",
+      "status": "dataset"
+    },
+    "test/000000457884": {
+      "session": "photo-000000457884",
+      "status": "dataset"
+    },
+    "train/000000313588": {
+      "session": "photo-000000313588",
+      "status": "dataset"
+    },
+    "train/000000192670": {
+      "session": "photo-000000192670",
+      "status": "dataset"
+    },
+    "train/000000065350": {
+      "session": "photo-000000065350",
+      "status": "dataset"
+    },
+    "val/000000154000": {
+      "session": "photo-000000154000",
+      "status": "dataset"
+    },
+    "train/000000140203": {
+      "session": "photo-000000140203",
+      "status": "dataset"
+    },
+    "val/000000259830": {
+      "session": "photo-000000259830",
+      "status": "dataset"
+    },
+    "train/000000534673": {
+      "session": "photo-000000534673",
+      "status": "dataset"
+    },
+    "test/000000538364": {
+      "session": "photo-000000538364",
+      "status": "dataset"
+    },
+    "train/000000401862": {
+      "session": "photo-000000401862",
+      "status": "dataset"
+    },
+    "train/000000319369": {
+      "session": "photo-000000319369",
+      "status": "dataset"
+    },
+    "test/000000365655": {
+      "session": "photo-000000365655",
+      "status": "dataset"
+    },
+    "val/000000514376": {
+      "session": "photo-000000514376",
+      "status": "dataset"
+    },
+    "train/000000189698": {
+      "session": "photo-000000189698",
+      "status": "dataset"
+    },
+    "train/000000205289": {
+      "session": "photo-000000205289",
+      "status": "dataset"
+    },
+    "test/000000100624": {
+      "session": "photo-000000100624",
+      "status": "dataset"
+    },
+    "val/000000454798": {
+      "session": "photo-000000454798",
+      "status": "dataset"
+    },
+    "val/000000410880": {
+      "session": "photo-000000410880",
+      "status": "dataset"
+    },
+    "val/000000516143": {
+      "session": "photo-000000516143",
+      "status": "dataset"
+    },
+    "train/000000362682": {
+      "session": "photo-000000362682",
+      "status": "dataset"
+    },
+    "val/000000231508": {
+      "session": "photo-000000231508",
+      "status": "dataset"
+    },
+    "test/000000342128": {
+      "session": "photo-000000342128",
+      "status": "dataset"
+    },
+    "train/000000423617": {
+      "session": "photo-000000423617",
+      "status": "dataset"
+    },
+    "train/000000213605": {
+      "session": "photo-000000213605",
+      "status": "dataset"
+    },
+    "val/000000496722": {
+      "session": "photo-000000496722",
+      "status": "dataset"
+    },
+    "train/000000465675": {
+      "session": "photo-000000465675",
+      "status": "dataset"
+    },
+    "train/000000511760": {
+      "session": "photo-000000511760",
+      "status": "dataset"
+    },
+    "train/000000097679": {
+      "session": "photo-000000097679",
+      "status": "dataset"
+    },
+    "val/000000190923": {
+      "session": "photo-000000190923",
+      "status": "dataset"
+    },
+    "test/000000227511": {
+      "session": "photo-000000227511",
+      "status": "dataset"
+    },
+    "test/000000574702": {
+      "session": "photo-000000574702",
+      "status": "dataset"
+    },
+    "val/000000183709": {
+      "session": "photo-000000183709",
+      "status": "dataset"
+    },
+    "train/000000343218": {
+      "session": "photo-000000343218",
+      "status": "dataset"
+    },
+    "test/000000526728": {
+      "session": "photo-000000526728",
+      "status": "dataset"
+    },
+    "train/000000542856": {
+      "session": "photo-000000542856",
+      "status": "dataset"
+    },
+    "train/000000350148": {
+      "session": "photo-000000350148",
+      "status": "dataset"
+    },
+    "train/000000147745": {
+      "session": "photo-000000147745",
+      "status": "dataset"
+    },
+    "val/000000165518": {
+      "session": "photo-000000165518",
+      "status": "dataset"
+    },
+    "train/000000183246": {
+      "session": "photo-000000183246",
+      "status": "dataset"
+    },
+    "train/000000094751": {
+      "session": "photo-000000094751",
+      "status": "dataset"
+    },
+    "val/000000303818": {
+      "session": "photo-000000303818",
+      "status": "dataset"
+    },
+    "train/000000511076": {
+      "session": "photo-000000511076",
+      "status": "dataset"
+    },
+    "train/000000524108": {
+      "session": "photo-000000524108",
+      "status": "dataset"
+    },
+    "train/000000361142": {
+      "session": "photo-000000361142",
+      "status": "dataset"
+    },
+    "val/000000306893": {
+      "session": "photo-000000306893",
+      "status": "dataset"
+    },
+    "train/000000341921": {
+      "session": "photo-000000341921",
+      "status": "dataset"
+    },
+    "train/000000017029": {
+      "session": "photo-000000017029",
+      "status": "dataset"
+    },
+    "train/000000495146": {
+      "session": "photo-000000495146",
+      "status": "dataset"
+    },
+    "val/000000393226": {
+      "session": "photo-000000393226",
+      "status": "dataset"
+    },
+    "train/000000499768": {
+      "session": "photo-000000499768",
+      "status": "dataset"
+    },
+    "train/000000571264": {
+      "session": "photo-000000571264",
+      "status": "dataset"
+    },
+    "train/000000138979": {
+      "session": "photo-000000138979",
+      "status": "dataset"
+    },
+    "train/000000577932": {
+      "session": "photo-000000577932",
+      "status": "dataset"
+    },
+    "train/000000121506": {
+      "session": "photo-000000121506",
+      "status": "dataset"
+    },
+    "val/000000433515": {
+      "session": "photo-000000433515",
+      "status": "dataset"
+    },
+    "train/000000076416": {
+      "session": "photo-000000076416",
+      "status": "dataset"
+    },
+    "train/000000343934": {
+      "session": "photo-000000343934",
+      "status": "dataset"
+    },
+    "train/000000301421": {
+      "session": "photo-000000301421",
+      "status": "dataset"
+    },
+    "train/000000089556": {
+      "session": "photo-000000089556",
+      "status": "dataset"
+    },
+    "train/000000338560": {
+      "session": "photo-000000338560",
+      "status": "dataset"
+    },
+    "val/000000338986": {
+      "session": "photo-000000338986",
+      "status": "dataset"
+    },
+    "train/000000476119": {
+      "session": "photo-000000476119",
+      "status": "dataset"
+    },
+    "train/000000369751": {
+      "session": "photo-000000369751",
+      "status": "dataset"
+    },
+    "train/000000521141": {
+      "session": "photo-000000521141",
+      "status": "dataset"
+    },
+    "train/000000542423": {
+      "session": "photo-000000542423",
+      "status": "dataset"
+    },
+    "val/000000520009": {
+      "session": "photo-000000520009",
+      "status": "dataset"
+    },
+    "val/000000232538": {
+      "session": "photo-000000232538",
+      "status": "dataset"
+    },
+    "train/000000398742": {
+      "session": "photo-000000398742",
+      "status": "dataset"
+    },
+    "train/000000392722": {
+      "session": "photo-000000392722",
+      "status": "dataset"
+    },
+    "train/000000291791": {
+      "session": "photo-000000291791",
+      "status": "dataset"
+    }
+  }
+}

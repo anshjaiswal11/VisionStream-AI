@@ -1,0 +1,45 @@
+{
+  "commit": "37ba21191a2a3e41faf8d96761c9479b956b8813",
+  "uncommitted": true,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "versions": {
+    "ultralytics": "8.4.268",
+    "torch": "2.16.0+cpu",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.19.1",
+    "numpy": "2.2.6",
+    "opencv-python": "5.1.0.95",
+    "pycocotools": "2.0.11"
+  },
+  "dataset_sha256": "4c4e7425f6f2e6bd427c8058a8d44a3466b88f0aa8f64752cd1b3f31b2427946",
+  "checkpoint": "yolo11n.pt",
+  "checkpoint_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "config": {
+    "config": null,
+    "dataset": "datasets/coco8",
+    "out": "runs/smoke26",
+    "name": "finetune",
+    "model": "services/cv-inference/models/yolo11n.pt",
+    "resume": null,
+    "epochs": 2,
+    "freeze": 10,
+    "size": 640,
+    "batch": 4,
+    "workers": 0,
+    "seed": 42,
+    "patience": 100,
+    "device": "cpu"
+  },
+  "train_seconds": 12.410657500004163,
+  "weights_sha256": "8869e94f634037e73261d4ef7b4378af03ca043be72a829ba6aec7e605fd51bf",
+  "onnx_sha256": "e3b5e3103ccbdd20e38fc08a1e75e8109abc7b55bc9c9d80fe3ce61d0daf0519",
+  "total_seconds": 15.656195300005493,
+  "validation": {
+    "precision": 0.5838360907352832,
+    "recall": 0.85,
+    "mAP50": 0.8603148239384812,
+    "mAP50_95": 0.6362652557711859
+  }
+}

@@ -42,6 +42,20 @@ A consumer retries a failed event three times after 100, 200 and 400 ms. Persist
 - Scale each of the three consumer roles up to the partition count. Keep one video process per local media volume. Multiple ingestion replicas would require shared object storage and coordinated job claims.
 - CPU concurrency defaults to two inference slots and four ONNX threads per session. Tune `CONCURRENCY` and `ORT_THREADS` for the host. Default endpoints are configured in Compose. The gateway port is `WEB_PORT`. For local mode use `PORT`, `DATA_DIR`, `CV_URL`, and `MODEL_PATH`.
 
+## Tracking policy
+
+The [video service](../services/video-service/index.ts) saves an empty `<uuid>.track` marker beside an opted-in upload before scheduling. A resumed job reads the same marker, timestamps and UUID. Keep markers with their media. Each FastAPI stream owns one [VehicleTracker](../services/cv-inference/tracker.py), released with its generator. Camera requests are stateless JPEGs and lack worker affinity, so they stay detection-only.
+
+For each car, bus, truck or motorcycle, match the nearest same-class center in normalized coordinates. Sort candidates by distance, track number and detection index, then accept each endpoint at most once. The gate is 0.14 at 250 ms, expands up to 0.28 after gaps and expires tracks after more than one second. The second matched observation confirms a track. Keep eight points per active track. A crossing requires consecutive stable sides of y = 0.5 outside a ±0.025 band. Downward is entry. Upward is exit. Count each direction once during a track's lifetime. A reappearing vehicle may receive a new ID after expiration. Close objects, class changes and low sampling rates can also break associations.
+
+With T active tracks and D detections, distance checks cost O(TD). Sorting C feasible pairs costs O(C log C). Working memory is O(T + D + C) with bounded paths and at most two counted directions per track. Only counters and the next integer ID survive expiration. IDs are scoped to the source. The UI reads cumulative estimates from the selected frame and never adds snapshots together. Filters hide boxes and paths without resetting or recomputing counts. Frame analytics keep their original meaning.
+
+## Recovery and scaling
+
+Run `node scripts/recovery.mjs --disposable --events 90` with Docker available. The [harness](../scripts/recovery.mjs) generates a fresh name, port, credentials and build tags, runs the image and tracked video verifier, and then injects [synthetic Kafka events](../scripts/broker-fixture.cjs). Its temporary database trigger raises once before a successful stats insert. An arrival table records the actual SQL insert order. The test stops only its own detection process, publishes a second batch and restarts it. It checks offsets, all three dead letters, stats order per source, MongoDB IDs, crossings and coalesced alerts. Results go under `runs/recovery`. Counts are bounded to 12–900 unique inputs. See [measurements](implementation-report.md#broker-recovery).
+
+Multiple hosts require replicated brokers and durable databases, health-aware routing, shared media storage and coordinated job ownership. Adding consumers beyond the partition count leaves extra consumers idle.
+
 ## Scope
 
 This Compose deployment is a single-host development system. It uses one broker with replication factor one. The services and data stores trust their isolated network and have no published ports apart from the gateway. The two roles share one workspace. Uploaded media and records persist until an operator removes them. For production use, plan retention, backups, request quotas, an authenticated broker and database network, replicated storage, TLS termination, secure cookie settings and a managed secret store. Keep demo access disabled. Camera capture needs a secure browser context such as localhost or HTTPS.

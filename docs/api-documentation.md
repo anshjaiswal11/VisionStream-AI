@@ -35,12 +35,26 @@ type Detection = {
   stamp: number
   time: number
   latency: number
+  cutoff?: number
+  tracking?: {
+    confirmed: number
+    entries: number
+    exits: number
+    line: number
+    crossings: Array<{id: string, trackId: number, direction: 'entry' | 'exit'}>
+  }
   boxes: Array<{
     label: string
     score: number
+    trackId?: number
+    path?: Array<[number, number]>
     box: [number, number, number, number]
   }>
 }
 ```
 
 Boxes use normalized left, top, right and bottom coordinates in the original image. Scores range from zero to one. File timestamps use the upload time plus the frame offset. A camera event uses its gateway receipt time. The default confidence cutoff for new inputs is 0.35 and the bundled replay files use 0.40.
+
+Use `POST /api/upload?tracking=true` with a video to opt in. Direct `POST /detect?confidence=0.35&tracking=true&session=clip1` accepts a multipart `file`, emitting one NDJSON object per sampled frame. Omit `session` for a generated namespace. Reuse a session only for deterministic retries of the same input. The gateway supplies the source UUID. A crossing ID is `source:trackId:direction`. A path contains up to eight normalized center points. An absent tracking block means no tracking. Counters are cumulative through that frame. Replay of a frame cannot create a second stored row.
+
+`GET /api/system` forwards the detector's `cutoff` and `replayCutoff` when available. Direct confidence and rule values are inclusive fractions in [0.1, 1]. The display slider spans 0–100% of already retained predictions. A rule at 10% still needs ≥35% on new default inference. Recorded clips cannot recover boxes below 40%. Changing a rule leaves prior results intact. Uploaded historical frames lacking cutoff metadata display an unknown cutoff.

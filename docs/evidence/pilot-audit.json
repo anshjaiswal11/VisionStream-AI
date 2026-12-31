@@ -1,0 +1,35 @@
+{
+  "counts": {
+    "train": {
+      "images": 98,
+      "boxes": {
+        "car": 235,
+        "motorcycle": 42,
+        "bus": 23,
+        "truck": 56
+      }
+    },
+    "val": {
+      "images": 28,
+      "boxes": {
+        "truck": 14,
+        "motorcycle": 5,
+        "car": 64,
+        "bus": 12
+      }
+    },
+    "test": {
+      "images": 14,
+      "boxes": {
+        "motorcycle": 9,
+        "car": 36,
+        "bus": 5,
+        "truck": 1
+      }
+    }
+  },
+  "empty": [],
+  "possible_near_duplicates": [],
+  "errors": [],
+  "fingerprint": "db8d782e00f3d62da10c3f2eb5f048f685965d0df9f3fcd214dd568a4a63ab2e"
+}

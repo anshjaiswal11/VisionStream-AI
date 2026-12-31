@@ -1,0 +1,45 @@
+{
+  "commit": "37ba21191a2a3e41faf8d96761c9479b956b8813",
+  "uncommitted": true,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "versions": {
+    "ultralytics": "8.4.268",
+    "torch": "2.16.0+cpu",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.19.1",
+    "numpy": "2.2.6",
+    "opencv-python": "5.1.0.95",
+    "pycocotools": "2.0.11"
+  },
+  "dataset_sha256": "db8d782e00f3d62da10c3f2eb5f048f685965d0df9f3fcd214dd568a4a63ab2e",
+  "checkpoint": "yolo11n.pt",
+  "checkpoint_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "config": {
+    "config": "services/cv-inference/training/traffic.yaml",
+    "dataset": "datasets/pilot26/data.yaml",
+    "out": "runs/traffic",
+    "name": "traffic",
+    "model": "services/cv-inference/models/yolo11n.pt",
+    "resume": null,
+    "epochs": 30,
+    "freeze": 10,
+    "size": 640,
+    "batch": 4,
+    "workers": 0,
+    "seed": 42,
+    "patience": 6,
+    "device": "cpu"
+  },
+  "train_seconds": 307.1261395000038,
+  "weights_sha256": "032639697c0d27b3ea0714d245a0c5b7eb1d948f6bc4b47f523781882906c4b9",
+  "onnx_sha256": "db57bfde26ea4948c17de081c025f27d79b2c13b66cbfd8f48bf8f0abd67d79a",
+  "total_seconds": 312.292729599998,
+  "validation": {
+    "precision": 0.710870632387504,
+    "recall": 0.6050122999046128,
+    "mAP50": 0.6074623406393458,
+    "mAP50_95": 0.4296560825482071
+  }
+}

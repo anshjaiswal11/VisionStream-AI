@@ -1,4 +1,6 @@
-# YOLO11n experiment
+# Historical YOLO11n smoke experiment
+
+For the separate four-class training run, test metrics, model selection and current CPU sweep, see the [vehicle pilot](traffic-experiment.md).
 
 This is a reproducibility check on COCO8. It has four training images and four validation images. The checkpoint was pretrained on COCO, so there can also be pretraining overlap. The numbers do not establish generalization to traffic or industrial sites.
 
@@ -32,11 +34,11 @@ python services/cv-inference/benchmark.py frontend/public/central.mp4 --model ru
 python services/cv-inference/benchmark.py frontend/public/central.mp4
 ```
 
-When repeating, use the new run folder printed by the trainer. To regenerate the default ONNX export run `python services/cv-inference/export.py`. To serve another compatible static YOLO11 detection graph, set `MODEL_PATH` before starting inference. For Docker, rebuild the inference image with the chosen file at `models/yolo11n.onnx`. Regenerate sample JSON when changing models and use fresh storage for a clean replay.
+When repeating, use the new run folder printed by the trainer. `python services/cv-inference/export.py` writes a separate graph under `runs/export` and checks it. Set `MODEL_PATH` for a separate test process. Recorded samples retain the original model's labels. The original `--demo` syntax still works. Write comparisons outside tracked assets.
 
 ```sh
-python services/cv-inference/benchmark.py frontend/public/central.mp4 --demo frontend/public/central.json
-python services/cv-inference/benchmark.py frontend/public/highway.mp4 --demo frontend/public/highway.json
+python services/cv-inference/benchmark.py frontend/public/central.mp4 --demo runs/replay/central.json
+python services/cv-inference/benchmark.py frontend/public/highway.mp4 --demo runs/replay/highway.json
 ```
 
 The provided sample labels are model predictions. Counts include repeat appearances of an object across frames. This system does not identify unique people or vehicles. Small distant objects, motion blur and overhead camera angles are common sources of errors.
