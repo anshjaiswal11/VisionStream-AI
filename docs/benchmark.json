@@ -1,0 +1,7 @@
+{
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "samples": 100,
+  "median_ms": 49.61,
+  "p95_ms": 53.704,
+  "fps": 20.471605187569487
+}

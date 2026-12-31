@@ -1,0 +1,7 @@
+*
+!app.py
+!detector.py
+!requirements.txt
+!models/
+models/*
+!models/yolo11n.onnx

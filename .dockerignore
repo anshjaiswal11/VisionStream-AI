@@ -1,0 +1,10 @@
+*
+!package*.json
+!services
+!services/**
+services/cv-inference
+!frontend
+!frontend/**
+frontend/dist
+**/__pycache__
+**/*.log
